@@ -25,6 +25,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
+  position: relative;
 }
 
 .logo {
@@ -33,9 +34,29 @@ body {
   color: #c2185b;
 }
 
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 36px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 4px;
+  width: 100%;
+  background: #c2185b;
+  border-radius: 4px;
+  transition: 0.3s ease;
+}
+
 .nav {
   display: flex;
-  flex-wrap: wrap;
   gap: 14px;
 }
 
@@ -287,8 +308,29 @@ textarea {
 
 @media (max-width: 768px) {
   .header {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
     flex-direction: column;
+    padding: 15px 8%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
     gap: 12px;
+  }
+
+  .nav.active {
+    display: flex;
   }
 
   .hero {
